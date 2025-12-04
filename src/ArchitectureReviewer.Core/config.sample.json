@@ -1,0 +1,115 @@
+{
+    "Analysis": {
+        "MaxConcurrentProjects": 4,
+        "AnalyzeTests": false,
+        "AnalyzeGeneratedCode": false,
+        "ExcludedNamespaces": [ "System", "Microsoft" ],
+        "ExcludedProjects": [],
+        "MinimumTypeComplexity": 1,
+        "MinimumMethodComplexity": 1
+    },
+    "Rules": {
+        "LayerRules": [
+            {
+                "RuleId": "LR001",
+                "Name": "Domain Layer Independence",
+                "LayerName": "Domain",
+                "CanDependOn": [],
+                "CannotDependOn": [ "Application", "Infrastructure", "Presentation" ],
+                "NamespacePatterns": [ "*.Domain", "*.Domain.*" ],
+                "ViolationSeverity": "Critical"
+            }
+        ],
+        "CouplingRules": [
+            {
+                "RuleId": "CR001",
+                "Name": "Maximum Efferent Coupling",
+                "MaxEfferentCoupling": 10,
+                "MaxAfferentCoupling": 2147483647,
+                "MaxInstability": 1.0,
+                "Scope": "Type",
+                "ViolationSeverity": "Medium"
+            }
+        ],
+        "NamingRules": [
+            {
+                "RuleId": "NR001",
+                "Name": "Interface Naming",
+                "Pattern": "^I[A-Z]",
+                "Target": "Interface",
+                "IsRegex": true,
+                "ViolationSeverity": "Low"
+            }
+        ],
+        "CustomRules": [],
+        "Thresholds": {
+            "MaxCyclomaticComplexity": 15,
+            "MaxMethodLength": 50,
+            "MaxClassLength": 500,
+            "MaxParameterCount": 5,
+            "MaxConstructorDependencies": 7,
+            "MaxCouplingDensity": 0.3,
+            "MinCohesion": 0.5,
+            "MaxInheritanceDepth": 5,
+            "MaxCycleDepth": 3
+        }
+    },
+    "MachineLearning": {
+        "EnableTraining": false,
+        "EnableInference": true,
+        "ModelStoragePath": "./models",
+        "SmellClassifier": {
+            "MaxTrainingIterations": 100,
+            "LearningRate": 0.01,
+            "BatchSize": 32,
+            "ValidationSplit": 0.2,
+            "Algorithm": "LightGbm"
+        },
+        "SeverityClassifier": {
+            "MaxTrainingIterations": 100,
+            "LearningRate": 0.01,
+            "BatchSize": 32,
+            "ValidationSplit": 0.2,
+            "Algorithm": "SdcaMaximumEntropy"
+        },
+        "HotspotDetector": {
+            "AnomalyThreshold": 0.85,
+            "KNearestNeighbors": 5,
+            "Algorithm": "RandomizedPca"
+        }
+    },
+    "Embeddings": {
+        "VectorDimension": 384,
+        "IndexType": "HNSW",
+        "HNSW": {
+            "M": 16,
+            "EfConstruction": 200,
+            "EfSearch": 50
+        },
+        "StoragePath": "./embeddings",
+        "ChunkSize": 512,
+        "ChunkOverlap": 50
+    },
+    "LLM": {
+        "MockMode": true,
+        "MaxTokens": 2000,
+        "Temperature": 0.7,
+        "MaxRetries": 3,
+        "RetryDelayMs": 1000,
+        "TimeoutSeconds": 30,
+        "EnablePIIMasking": true,
+        "PIIPatterns": [
+            "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b",
+            "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+            "\\b\\d{16}\\b",
+            "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b"
+        ]
+    },
+    "Logging": {
+        "MinimumLevel": "Information",
+        "WriteToFile": true,
+        "WriteToConsole": true,
+        "LogFilePath": "./logs/reviewer-.log",
+        "RetainedFileCountLimit": 7
+    }
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArchitectureReviewer.Core\ArchitectureReviewer.Core.csproj" />
+    <ProjectReference Include="..\ArchitectureReviewer.Analysis\ArchitectureReviewer.Analysis.csproj" />
+    <ProjectReference Include="..\ArchitectureReviewer.Graph\ArchitectureReviewer.Graph.csproj" />
+    <ProjectReference Include="..\ArchitectureReviewer.ML\ArchitectureReviewer.ML.csproj" />
+    <ProjectReference Include="..\ArchitectureReviewer.Embeddings\ArchitectureReviewer.Embeddings.csproj" />
+    <ProjectReference Include="..\ArchitectureReviewer.LLM\ArchitectureReviewer.LLM.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+    <PackageReference Include="Spectre.Console" Version="0.48.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
